@@ -10,7 +10,7 @@ Claude Code can't see your plan's usage limits, so it can run into the 5-hour or
 my-app [Opus 5.5] ctx 12% │ 5h 34% ↻3h10m │ 7d 61% ↻2d11h
 ```
 
-> Requires a Claude **Pro or Max** plan, because Claude Code only reports rate limits for those plans, plus `bash` and `jq`. Works on macOS and Linux.
+> Requires a Claude **Pro or Max** plan, because Claude Code only reports rate limits for those plans, Works on macOS and Linux (needs `bash` and `jq`), and on Windows in **beta** (needs only the PowerShell that comes with Windows).
 
 ## How it works
 
@@ -64,10 +64,23 @@ This copies the skill to `~/.claude/skills/usage-budget`, adds the hooks and sta
 
 **Already have a status line?** The installer leaves it alone and tells you. Usage data is only collected through the usage-budget status line, so re-run with `--force` to replace yours.
 
+### Windows (beta)
+
+Windows support is in testing on the `windows-support` branch. It uses PowerShell versions of the scripts, so you don't need Git Bash, `jq` or Node. In PowerShell, run:
+
+```powershell
+git clone -b windows-support https://github.com/rdemirian/claude-usage-budget.git
+cd claude-usage-budget
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+The `-StatuslineOnly`, `-Uninstall` and `-Force` options work like the bash installer's. Use this instead of the plugin on Windows: the plugin's hooks are bash scripts, which only run on Windows if you have Git for Windows and `jq`. Each hook starts PowerShell, which adds about half a second after each tool call. If something doesn't work, please [open an issue](https://github.com/rdemirian/claude-usage-budget/issues) with the output of `powershell -ExecutionPolicy Bypass -File .\skills\usage-budget\scripts\usage.ps1`.
+
 ### Uninstall
 
 ```bash
 ./install.sh --uninstall          # or: /plugin uninstall usage-budget
+.\install.ps1 -Uninstall          # Windows
 ```
 
 ## What it costs
