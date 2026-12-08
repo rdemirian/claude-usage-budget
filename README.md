@@ -74,7 +74,15 @@ cd claude-usage-budget
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The `-StatuslineOnly`, `-Uninstall` and `-Force` options work like the bash installer's. Use this instead of the plugin on Windows: the plugin's hooks are bash scripts, which only run on Windows if you have Git for Windows and `jq`. Each hook starts PowerShell, which adds about half a second after each tool call. If something doesn't work, please [open an issue](https://github.com/rdemirian/claude-usage-budget/issues) with the output of `powershell -ExecutionPolicy Bypass -File .\skills\usage-budget\scripts\usage.ps1`.
+The `-StatuslineOnly`, `-Uninstall` and `-Force` options work like the bash installer's.
+
+**Windows notes:**
+
+- **PowerShell only.** The scripts run in the Windows PowerShell 5.1 that comes with Windows, through `powershell.exe`. Use `install.ps1` rather than the plugin: the plugin's hooks are bash scripts, which only run on Windows if you have Git for Windows and `jq`.
+- **A short delay.** Every hook starts a new PowerShell process, which adds roughly 0.25–0.5 seconds after each tool call and when you send a prompt. The status line has the same startup cost, but it runs in the background.
+- **Testing so far.** The scripts and installer have been tested in PowerShell 7 on macOS, but not yet on a real Windows machine or in Windows PowerShell 5.1.
+
+If something doesn't work, please [open an issue](https://github.com/rdemirian/claude-usage-budget/issues) with the output of `powershell -ExecutionPolicy Bypass -File .\skills\usage-budget\scripts\usage.ps1`.
 
 ### Uninstall
 
