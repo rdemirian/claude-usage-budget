@@ -27,7 +27,13 @@ my-app [Opus 5.5] ctx 12% │ 5h 34% ↻3h10m │ 7d 61% ↻2d11h
 | ORANGE | 75–90% | finish the current unit, start nothing large, write a handoff if work remains |
 | RED | ≥ 90% | wrap up now: leave a consistent state, save, write a handoff |
 
-To see the full report yourself, run `/usage-budget`, or ask Claude "how much usage do I have left?".
+## Using it
+
+You don't have to do anything. Once it's installed, every prompt carries your current usage and Claude adjusts on its own. A few things you can also do:
+
+- **Get the full report:** type `/usage-budget`, or ask "how much do I have left?".
+- **Plan a big job:** say "plan this around my usage" before something large, so Claude sizes the work up front and does the most valuable parts first.
+- **Pick up after a limit:** once the limit resets, start a session in the same project and say "continue from HANDOFF.md".
 
 ## Install
 
