@@ -66,10 +66,10 @@ This copies the skill to `~/.claude/skills/usage-budget`, adds the hooks and sta
 
 ### Windows (beta)
 
-Windows support is in testing on the `windows-support` branch. It uses PowerShell versions of the scripts, so you don't need Git Bash, `jq` or Node. In PowerShell, run:
+Windows support is in beta. It uses PowerShell versions of the scripts, so you don't need Git Bash, `jq` or Node. In PowerShell, run:
 
 ```powershell
-git clone -b windows-support https://github.com/rdemirian/claude-usage-budget.git
+git clone https://github.com/rdemirian/claude-usage-budget.git
 cd claude-usage-budget
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
