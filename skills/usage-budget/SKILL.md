@@ -12,7 +12,7 @@ The user's Claude plan has two rolling limits: a **5-hour window** and a **7-day
 - A hook adds a `[usage-budget]` line to the context on every user prompt. It names the band (GREEN, YELLOW, ORANGE, RED, or UNKNOWN), the percentage used in each window, and the time until each one resets.
 - The same hook adds the line again during a long turn if the band gets worse (to ORANGE or RED).
 - For the full picture, including how far through each window we are, run:
-  `scripts/usage.sh` (in this skill's base directory)
+  `scripts/usage.sh` (in this skill's base directory). On Windows without Git Bash: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/usage.ps1`
 - The numbers are a snapshot taken when the status line last refreshed. Treat them as approximate. A snapshot older than about 10 minutes is flagged.
 
 ## Planning rules
